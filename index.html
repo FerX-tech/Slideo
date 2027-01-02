@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#dc2626">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Slideo — Presentaciones</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23dc2626'/%3E%3Cpath d='M68,32 C68,18 32,18 32,32 C32,46 68,54 68,68 C68,82 32,82 32,68' stroke='white' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -656,6 +658,138 @@ body:has(#view-present.active) #toasts{bottom:96px}
 .co-status{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:11px;background:var(--panel-2);border:1px solid var(--border)}
 .co-code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:19px;font-weight:700;letter-spacing:.06em;padding:7px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent-text);user-select:all;text-align:center}
 
+/* =========================================================
+   MÓVIL Y TÁCTIL
+   ========================================================= */
+html,body{overscroll-behavior:none}
+button,a,.pcard,.tpl-card,.lay,.theme-card,.tcard,.layer{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mob-nav,#mob-sel,#btn-more,#btn-side,.side-scrim{display:none}
+.workspace{touch-action:pan-x pan-y}
+.touch #stage .fx-el,.touch .handle{touch-action:none}
+.touch #stage .fx-el.editing{touch-action:manipulation}
+.p-wrap,.p-canvas{touch-action:none}
+.touch [data-tip]:hover::after{display:none}
+.touch .pcard .star,.touch .layer .lbtn,.touch .tcard.on .tacts{opacity:1}
+.touch .tcard .tacts button{width:28px;height:28px}
+.touch .pcard:hover,.touch .tpl-card:hover,.touch .lay:hover,.touch .theme-card:hover{transform:none}
+.touch #stage .fx-el,.touch .tcard,.touch .pcard,.touch .layer{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.touch #stage .fx-el.editing{user-select:text;-webkit-user-select:text}
+.touch .handle{width:16px;height:16px;border-radius:50%}
+.touch .handle::before{content:'';position:absolute;inset:-13px}
+/* la zona táctil crece hacia fuera para poder agarrar elementos pequeños */
+.touch .handle[data-h=nw]::before{inset:-18px 2px 2px -18px}.touch .handle[data-h=ne]::before{inset:-18px -18px 2px 2px}
+.touch .handle[data-h=sw]::before{inset:2px 2px -18px -18px}.touch .handle[data-h=se]::before{inset:2px -18px -18px 2px}
+.touch .handle[data-h=s]::before{inset:2px -6px -18px}.touch .handle[data-h=e]::before{inset:-6px -18px -6px 2px}
+.touch .handle[data-h=n],.touch .handle[data-h=w]{display:none}
+.touch .tiny .handle[data-h=s],.touch .tiny .handle[data-h=e]{display:none}
+@media (max-width:380px){.mob .ed-head .save-ind{display:none}}
+.touch .handle[data-h=s]{width:24px;height:9px}.touch .handle[data-h=e]{width:9px;height:24px}
+.touch .handle.rot{width:24px;height:24px;top:-34px;font-size:11px}
+.touch .handle.rot::after{height:12px}
+
+.mob .input,.mob .select,.mob .textarea,.mob .numf input,.mob .ed-title,.mob .notes-panel textarea{font-size:16px}
+/* Inicio */
+.mob .dash-side{position:fixed;left:0;top:0;bottom:0;width:min(290px,84vw);z-index:200;transform:translateX(-102%);transition:transform .28s var(--ease);box-shadow:var(--shadow-lg);overflow-y:auto}
+.mob .side-open .dash-side{transform:none}
+.mob .side-open .side-scrim{display:block;position:fixed;inset:0;z-index:190;background:rgba(8,10,15,.5)}
+.mob .nav a{padding:12px;font-size:15px}
+.mob .nav a.only-kb{display:none}
+.mob #btn-side{display:inline-flex;width:42px;height:42px;font-size:17px}
+.mob .dash-head{height:auto;padding:10px 12px;gap:8px}
+.mob .search{flex:1;width:auto;max-width:none}.mob .search kbd{display:none}
+.mob .search input{height:42px}
+.mob .dash-head #dash-sort,.mob .dash-head .ibtn:not(#btn-side),.mob .dash-head .grow{display:none}
+.mob .dash-head .btn-primary{width:42px;height:42px;padding:0;font-size:0;gap:0}.mob .dash-head .btn-primary i{font-size:17px}
+.mob .dash-body{padding:18px 14px calc(40px + env(safe-area-inset-bottom))}
+.mob .dash-hero{margin-bottom:18px}.mob .dash-hero h2{font-size:24px}.mob .stats{display:none}
+.mob .tpl-row{display:flex;overflow-x:auto;gap:10px;margin:0 -14px 22px;padding:2px 14px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+.mob .tpl-row::-webkit-scrollbar,.mob .insert-bar::-webkit-scrollbar,.mob .thumbs::-webkit-scrollbar,.mob .p-ui::-webkit-scrollbar,.mob #mob-sel::-webkit-scrollbar{display:none}
+.mob .tpl-card{flex:0 0 164px;scroll-snap-align:center}
+.mob .proj-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.mob .pcard{padding:7px;border-radius:15px}.mob .pcard .info{padding:9px 4px 2px;gap:2px}.mob .pcard .info h4{font-size:13px}
+.mob .pcard .star{top:12px;left:12px}.mob .pcard .count-badge{top:13px;right:13px}
+.mob .pcard .ibtn.sm{width:34px;height:34px}
+/* Editor */
+.mob .ed-head{height:52px;padding:0 6px;gap:2px}
+.mob .ed-head>.brand-mark,.mob .ed-head>.palette-btn,.mob .ed-head>.grow,.mob .ed-head>.sep-v,.mob .ed-head>.only-desk,.mob .save-ind span,.mob .ed-head .split .btn:last-child{display:none}
+.mob .ed-title{flex:1;min-width:0;width:0;padding:6px 4px;text-overflow:ellipsis}
+.mob .save-ind{margin-right:2px}
+.mob .ed-head .ibtn{width:38px;height:40px;font-size:15px}
+.mob #btn-more{display:inline-flex}
+.mob #btn-share{padding:0 11px;height:38px!important}
+.mob .ed-head .split .btn{border-radius:10px;width:42px;height:38px;padding:0;font-size:0;gap:0}.mob .ed-head .split .btn i{font-size:14px!important}
+.mob .ed-body{flex-direction:column}
+.mob .ed-center{order:1;min-height:0}
+.mob .ed-left{order:2;width:auto;border-right:0;border-top:1px solid var(--border)}
+.mob .ed-right{order:3;width:auto;border-left:0;border-top:1px solid var(--border);display:none;height:46%}
+.mob .ed-bottom,.mob .insert-bar .lbl,.mob .insert-bar .chev{display:none}
+.mob .insert-bar{scrollbar-width:none;padding:0 6px;gap:0}.mob .ins{height:40px;padding:0 12px}
+.mob .workspace{padding:16px}
+.mob .ed-left .tabs{display:none}
+.mob .ed-left .pane{flex-direction:row;align-items:center}
+.mob .ed-left .thumbs{flex-direction:row;overflow:auto hidden;padding:9px 10px;gap:9px;scrollbar-width:none}
+.mob .ed-left .tcard{width:112px;flex-shrink:0;display:block}
+.mob .ed-left .tcard .num{position:absolute;left:5px;bottom:5px;z-index:4;width:auto;min-width:18px;height:18px;flex-direction:row;align-items:center;gap:4px;padding:0 5px;border-radius:6px;background:rgba(15,23,42,.72);color:#fff!important}
+.mob .ed-left .tacts{display:none}
+.mob .add-slide{margin:0 10px 0 0;width:46px;height:63px;padding:0;font-size:0;gap:0}.mob .add-slide i{font-size:17px}
+.mob [data-sheet=slides] .ed-left,.mob [data-sheet=layers] .ed-left{height:46%}
+.mob [data-sheet=slides] .ed-left .pane,.mob [data-sheet=layers] .ed-left .pane{flex-direction:column;align-items:stretch}
+.mob [data-sheet=slides] .ed-left .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));align-content:start;overflow:hidden auto;padding:14px 12px}
+.mob [data-sheet=slides] .ed-left .tcard{width:auto}
+.mob [data-sheet=slides] .ed-left .tacts{display:flex}
+.mob [data-sheet=slides] .add-slide{width:auto;height:44px;margin:8px 12px;font-size:14px;gap:8px}
+.mob [data-sheet=layers] .layer{padding:10px;font-size:14px}.mob .layer .lbtn{width:36px;height:32px;font-size:14px}
+.mob [data-sheet=panel] .ed-left{display:none}
+.mob [data-sheet=panel] .ed-right{display:flex}
+.mob .ed-right .qa .ibtn,.mob .align-grid .ibtn{height:40px}
+.mob .seg button{height:36px}.mob .swatch{width:32px;height:32px}.mob .ed-right input[type=range]{height:30px}
+.mob .layout-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.mob .theme-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.mob .notes-panel.open{height:130px}
+.mob #mob-nav{display:flex;flex-shrink:0;background:var(--panel);border-top:1px solid var(--border);padding:3px 4px calc(3px + env(safe-area-inset-bottom));z-index:30}
+#mob-nav button{flex:1;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--t2);border-radius:10px}
+#mob-nav button i{font-size:17px}
+#mob-nav button.on{color:var(--accent-text);background:var(--accent-soft)}
+.mob .has-sel .insert-bar{display:none}
+.mob .has-sel #mob-sel{display:flex;height:48px;align-items:center;gap:2px;padding:0 6px;background:var(--accent-soft);border-bottom:1px solid var(--accent-soft-2);overflow-x:auto;flex-shrink:0;scrollbar-width:none}
+#mob-sel .ins{height:40px;padding:0 11px;color:var(--t1)}#mob-sel .ins.danger{color:#dc2626}html.dark #mob-sel .ins.danger{color:#f87171}
+/* Con el teclado abierto manda el lienzo */
+.mob.kb .ed-left,.mob.kb #mob-nav,.mob.kb .insert-bar{display:none}
+.mob.kb [data-sheet=panel] .ed-right{height:60%}
+.mob.kb .is-editing .ed-right,.mob.kb .ed-body:has(#stage [data-field]:focus) .ed-right{display:none}
+/* Horizontal */
+.mob.land .ed-body{flex-direction:row}
+.mob.land .ed-head{height:44px}
+.mob.land .insert-bar,.mob.land .has-sel #mob-sel{height:42px}
+.mob.land .workspace{padding:10px}
+.mob.land .ed-left{display:none;border-top:0;border-left:1px solid var(--border)}
+.mob.land [data-sheet=slides] .ed-left,.mob.land [data-sheet=layers] .ed-left,.mob.land [data-sheet=panel] .ed-right{display:flex;height:auto;width:min(310px,44%);border-top:0;border-left:1px solid var(--border)}
+.mob.land #mob-nav button{flex-direction:row;height:34px;gap:7px}.mob.land #mob-nav button i{font-size:14px}
+.mob.land.kb [data-sheet] .ed-left{display:none}
+/* Menús y ventanas como hojas inferiores */
+.mob .menu{left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:520px;margin:0 auto;max-height:66dvh;border-radius:18px;padding:8px;box-shadow:0 0 0 100vmax rgba(8,10,15,.4),var(--shadow-lg);animation:sheetIn .24s var(--ease);overscroll-behavior:contain}
+@keyframes sheetIn{from{transform:translateY(40px);opacity:0}}
+.mob .menu>div{width:auto!important}
+.mob .menu .mi{min-height:44px;font-size:14.5px}.mob .menu .k{display:none}
+.mob .modal-back{padding:10px}.mob .modal{max-height:94dvh}
+.mob .modal-h{padding:16px 16px 4px}.mob .modal-b{padding:12px 16px;overscroll-behavior:contain}.mob .modal-f{padding:8px 16px 14px;flex-wrap:wrap}
+.mob .modal .btn{min-height:42px}
+.mob .co-code{font-size:16px;letter-spacing:.02em;padding:9px 6px}
+.mob #fmt-bar{left:6px!important;right:6px;top:auto!important;bottom:6px;transform:translateY(20px);overflow-x:auto;scrollbar-width:none}
+.mob #fmt-bar.show{transform:none}
+.mob #fmt-bar>*{flex-shrink:0}.mob #fmt-bar .ibtn,.mob #fmt-bar .cpick{width:40px;height:40px}.mob #fmt-bar select{height:40px;font-size:16px}
+.mob #toasts{bottom:calc(74px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}
+.mob #intro p{letter-spacing:.16em;font-size:10px}
+/* Presentación */
+.mob .p-ui{max-width:calc(100vw - 16px);overflow-x:auto;justify-content:flex-start;bottom:calc(10px + env(safe-area-inset-bottom));scrollbar-width:none}
+.mob .p-ui>*{flex-shrink:0}.mob .p-ui .ibtn{width:42px;height:42px}.mob .p-colors button{width:28px;height:28px}
+.mob .p-ui .p-exit{order:-1;position:sticky;left:0;background:#1a1d26;z-index:2}
+.mob .p-notes{left:12px;right:12px;bottom:78px;width:auto}
+.mob .p-overview{padding:20px 14px 90px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mob .p-hint{width:max-content;max-width:calc(100vw - 30px);text-align:center}
+.mob .p-end h2{font-size:24px}.mob.land .p-end{gap:4px}.mob.land .p-end .bars{height:70px;margin:8px 0 4px}
+.mob .embed-start h1{font-size:22px;padding:0 16px}
+
 @media print{
   @page{size:landscape;margin:0}
   body{overflow:visible;background:#fff}
@@ -679,12 +813,13 @@ body:has(#view-present.active) #toasts{bottom:96px}
 
 <!-- ============ DASHBOARD ============ -->
 <div id="view-dashboard" class="view">
+  <div class="side-scrim" onclick="mobile.side(false)"></div>
   <aside class="dash-side">
     <div class="brand">
       <div class="brand-mark"><svg viewBox="0 0 100 100"><path d="M68,30 C68,16 32,16 32,30 C32,45 68,55 68,70 C68,84 32,84 32,70" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg></div>
       <b>Slideo</b>
     </div>
-    <nav class="nav" id="dash-nav">
+    <nav class="nav" id="dash-nav" onclick="event.target.closest('a')&&mobile.side(false)">
       <a data-f="all" class="on" onclick="app.setDashFilter('all')"><i class="fa-solid fa-table-cells-large"></i>Todos <span class="count" id="cnt-all">0</span></a>
       <a data-f="star" onclick="app.setDashFilter('star')"><i class="fa-solid fa-star"></i>Favoritos <span class="count" id="cnt-star">0</span></a>
       <a data-f="trash" onclick="app.setDashFilter('trash')"><i class="fa-solid fa-trash-can"></i>Papelera <span class="count" id="cnt-trash">0</span></a>
@@ -693,7 +828,7 @@ body:has(#view-present.active) #toasts{bottom:96px}
       <a onclick="document.getElementById('import-input').click()"><i class="fa-solid fa-file-import"></i>Importar JSON</a>
       <a onclick="app.toggleDark()"><i class="fa-solid fa-circle-half-stroke"></i>Modo oscuro</a>
       <a onclick="app.showNews()"><i class="fa-solid fa-wand-magic-sparkles"></i>Novedades</a>
-      <a onclick="app.showShortcuts()"><i class="fa-solid fa-keyboard"></i>Atajos</a>
+      <a class="only-kb" onclick="app.showShortcuts()"><i class="fa-solid fa-keyboard"></i>Atajos</a>
     </nav>
     <div class="dash-side-foot">
       <div class="storage"><div class="row" style="justify-content:space-between"><span><i class="fa-solid fa-database"></i>&nbsp; Almacenamiento local</span><span id="storage-txt">0 KB</span></div><div class="meter"><i id="storage-bar" style="width:0%"></i></div></div>
@@ -702,6 +837,7 @@ body:has(#view-present.active) #toasts{bottom:96px}
   </aside>
   <main class="dash-main" id="dash-main">
     <header class="dash-head">
+      <button class="ibtn" id="btn-side" aria-label="Menú" onclick="mobile.side(true)"><i class="fa-solid fa-bars"></i></button>
       <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="dash-search" class="input" placeholder="Buscar presentaciones..." oninput="app.renderDashboard()"><kbd>/</kbd></div>
       <select id="dash-sort" class="select" style="width:170px;height:38px" onchange="app.renderDashboard()">
         <option value="updated">Más recientes</option>
@@ -743,17 +879,18 @@ body:has(#view-present.active) #toasts{bottom:96px}
     <button class="ibtn" id="btn-undo" data-tip="Deshacer (Ctrl+Z)" onclick="app.undo()"><i class="fa-solid fa-arrow-rotate-left"></i></button>
     <button class="ibtn" id="btn-redo" data-tip="Rehacer (Ctrl+Y)" onclick="app.redo()"><i class="fa-solid fa-arrow-rotate-right"></i></button>
     <div class="sep-v"></div>
-    <button class="ibtn" id="btn-tts" data-tip="Leer diapositiva en voz alta" onclick="app.toggleTTS()"><i class="fa-solid fa-volume-high"></i></button>
-    <button class="ibtn" data-tip="Modo oscuro" onclick="app.toggleDark()"><i class="fa-solid fa-circle-half-stroke"></i></button>
-    <button class="ibtn" data-tip="Atajos (?)" onclick="app.showShortcuts()"><i class="fa-regular fa-keyboard"></i></button>
-    <button class="ibtn" data-tip="Exportar" onclick="app.exportMenu(this)"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
+    <button class="ibtn only-desk" id="btn-tts" data-tip="Leer diapositiva en voz alta" onclick="app.toggleTTS()"><i class="fa-solid fa-volume-high"></i></button>
+    <button class="ibtn only-desk" data-tip="Modo oscuro" onclick="app.toggleDark()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    <button class="ibtn only-desk" data-tip="Atajos (?)" onclick="app.showShortcuts()"><i class="fa-regular fa-keyboard"></i></button>
+    <button class="ibtn only-desk" data-tip="Exportar" onclick="app.exportMenu(this)"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
     <div class="sep-v"></div>
     <button class="peer-av hidden" id="peer-av" onclick="collab.follow()"></button>
     <button class="btn btn-soft" id="btn-share" onclick="collab.share()" style="height:34px"><i class="fa-solid fa-user-plus"></i><span>Compartir</span></button>
     <div class="split">
-      <button class="btn btn-primary" onclick="app.present(false)"><i class="fa-solid fa-play" style="font-size:11px"></i> Presentar</button>
+      <button class="btn btn-primary" aria-label="Presentar" onclick="app.present(false)"><i class="fa-solid fa-play" style="font-size:11px"></i> Presentar</button>
       <button class="btn btn-primary" onclick="app.presentMenu(this)"><i class="fa-solid fa-chevron-down" style="font-size:10px"></i></button>
     </div>
+    <button class="ibtn" id="btn-more" aria-label="Más opciones" onclick="mobile.more(this)"><i class="fa-solid fa-ellipsis-vertical"></i></button>
   </header>
 
   <div class="ed-body">
@@ -783,6 +920,14 @@ body:has(#view-present.active) #toasts{bottom:96px}
         <button class="ins" onclick="app.emojiMenu(this)"><i class="fa-regular fa-face-smile"></i> Sticker</button>
         <div class="grow"></div>
         <input type="file" id="img-input" class="hidden" accept="image/*">
+      </div>
+      <div id="mob-sel">
+        <button class="ins" id="ms-edit" onclick="mobile.editSel()"><i class="fa-solid fa-pen"></i> Editar</button>
+        <button class="ins" onclick="app.duplicateSel()"><i class="fa-regular fa-clone"></i> Duplicar</button>
+        <button class="ins danger" onclick="app.deleteSel()"><i class="fa-regular fa-trash-can"></i> Borrar</button>
+        <button class="ins" onclick="mobile.sheet!=='panel'&&mobile.open('panel')"><i class="fa-solid fa-sliders"></i> Estilo</button>
+        <button class="ins" onclick="app.zOrder('up')"><i class="fa-solid fa-angle-up"></i> Delante</button>
+        <button class="ins" onclick="app.zOrder('down')"><i class="fa-solid fa-angle-down"></i> Detrás</button>
       </div>
       <div class="workspace" id="workspace">
         <div class="stage-wrap" id="stage-wrap">
@@ -814,6 +959,12 @@ body:has(#view-present.active) #toasts{bottom:96px}
       <div class="panel-scroll" id="panel"></div>
     </aside>
   </div>
+  <nav id="mob-nav">
+    <button data-s="slides" onclick="mobile.open('slides')"><i class="fa-regular fa-images"></i>Diapos</button>
+    <button data-s="panel" onclick="mobile.open('panel')"><i class="fa-solid fa-sliders"></i>Diseño</button>
+    <button data-s="layers" onclick="mobile.open('layers')"><i class="fa-solid fa-layer-group"></i>Capas</button>
+    <button onclick="app.toggleNotes()"><i class="fa-regular fa-note-sticky"></i>Notas</button>
+  </nav>
 </div>
 
 <!-- Floating text toolbar -->
@@ -871,7 +1022,7 @@ body:has(#view-present.active) #toasts{bottom:96px}
     <div class="p-timer" id="p-timer" onclick="app.pTimerPop(this)" title="Cronómetro · clic para alarma"><i class="fa-regular fa-clock"></i><span>00:00</span></div>
     <button class="ibtn" onclick="app.toggleFullscreen()" title="Pantalla completa (F)"><i class="fa-solid fa-expand"></i></button>
     <button class="ibtn" onclick="app.pHelp()" title="Ayuda (?)"><i class="fa-solid fa-question"></i></button>
-    <button class="ibtn" onclick="app.endPresentation()" title="Salir (Esc)" style="color:#f87171"><i class="fa-solid fa-xmark"></i></button>
+    <button class="ibtn p-exit" onclick="app.endPresentation()" title="Salir (Esc)" style="color:#f87171"><i class="fa-solid fa-xmark"></i></button>
   </div>
 </div>
 
@@ -895,7 +1046,7 @@ body:has(#view-present.active) #toasts{bottom:96px}
    ===================================================================== */
 let PRISTINE_HTML = '';
 const capturePristine = () => { try { const c = document.documentElement.cloneNode(true); c.querySelectorAll('#slideo-embed,#peerjs-lib').forEach(n => n.remove()); PRISTINE_HTML = '<!DOCTYPE html>\n' + c.outerHTML; } catch (e) { PRISTINE_HTML = ''; } };
-const NEWS_ID = 'editar-entre-dos'; // cambia al añadir novedades: las vuelve a mostrar una vez
+const NEWS_ID = 'movil'; // cambia al añadir novedades: las vuelve a mostrar una vez
 const STORE_KEY = 'slideo_v1';
 const LEGACY_KEY = 'slideo_opt_2';
 
@@ -1053,7 +1204,7 @@ const LAYOUTS = {
   poll: { n: 'Encuesta', d: { poll_q: '¿Qué opción prefieres?', poll_1: 'Opción A', poll_2: 'Opción B', poll_3: 'Opción C', poll_4: 'Opción D', poll_n: 3 },
     r: c => {
       const n = clamp(+c.s.content.poll_n || 3, 2, 4), votes = c.s.pollVotes || {}, tot = Object.values(votes).reduce((a, b) => a + b, 0);
-      return `<div class="slide-inner" style="justify-content:center;padding:0 14cqi">${F(c, 'poll_q', 'Pregunta', 's-title md', 'div', 'text-align:center;margin-bottom:4cqi')}<div class="poll-wrap ${c.mode === 'print' && tot ? 'poll-shown' : ''}" style="display:flex;flex-direction:column;gap:1.8cqi">${Array.from({ length: n }, (_, k) => { const i = k + 1, v = votes[i] || 0, pct = tot ? Math.round(v / tot * 100) : 0; return `<div class="poll-opt" data-opt="${i}"><div class="pbar" style="${c.mode === 'print' ? `width:${pct}%` : ''}"></div><div class="prow"><span class="pnum">${i}</span>${F(c, 'poll_' + i, 'Opción ' + i, 's-sub', 'div', 'margin:0;flex:1;font-weight:600;color:var(--s-text)')}<span class="pcount">${v} voto${v === 1 ? '' : 's'}</span><span class="ppct">${pct}%</span></div></div>`; }).join('')}</div>${c.mode === 'present' ? `<div style="text-align:center;margin-top:2.4cqi;font-size:1.4cqi;opacity:.55;font-weight:600">Haz clic en una opción o pulsa 1–${n} para votar · <span class="poll-total">${tot}</span> votos</div>` : ''}</div>`;
+      return `<div class="slide-inner" style="justify-content:center;padding:0 14cqi">${F(c, 'poll_q', 'Pregunta', 's-title md', 'div', 'text-align:center;margin-bottom:4cqi')}<div class="poll-wrap ${c.mode === 'print' && tot ? 'poll-shown' : ''}" style="display:flex;flex-direction:column;gap:1.8cqi">${Array.from({ length: n }, (_, k) => { const i = k + 1, v = votes[i] || 0, pct = tot ? Math.round(v / tot * 100) : 0; return `<div class="poll-opt" data-opt="${i}"><div class="pbar" style="${c.mode === 'print' ? `width:${pct}%` : ''}"></div><div class="prow"><span class="pnum">${i}</span>${F(c, 'poll_' + i, 'Opción ' + i, 's-sub', 'div', 'margin:0;flex:1;font-weight:600;color:var(--s-text)')}<span class="pcount">${v} voto${v === 1 ? '' : 's'}</span><span class="ppct">${pct}%</span></div></div>`; }).join('')}</div>${c.mode === 'present' ? `<div style="text-align:center;margin-top:2.4cqi;font-size:1.4cqi;opacity:.55;font-weight:600">${mobile.touch ? 'Toca una opción' : 'Haz clic en una opción'} o pulsa 1–${n} para votar · <span class="poll-total">${tot}</span> votos</div>` : ''}</div>`;
     } },
   closing: { n: 'Cierre', d: { title: '¡Gracias!', sub: '¿Preguntas?', body: 'hola@tuempresa.com · @tuempresa' },
     r: c => `<div class="slide-inner" style="justify-content:center;align-items:center;text-align:center"><div style="font-size:6cqi;margin-bottom:1cqi">👋</div>${F(c, 'title', '¡Gracias!', 's-title xl')}${F(c, 'sub', 'Subtítulo', 's-sub', 'div', 'color:var(--s-accent);font-weight:700')}<div class="s-accentbar"></div>${F(c, 'body', 'Contacto', 's-body')}</div>` },
@@ -1261,6 +1412,125 @@ function thumbHTML(s, p, extraCls = '') { return `<div class="thumb ${extraCls}"
 </script>
 <script>
 /* =====================================================================
+   MÓVIL Y TÁCTIL
+   html.mob   pantalla de teléfono · html.land teléfono en horizontal
+   html.touch se maneja con el dedo · html.kb   teclado en pantalla abierto
+   ===================================================================== */
+const mobile = {
+  on: false, touch: false, sheet: '',
+  init() {
+    this.qT = matchMedia('(pointer:coarse)');
+    this.update(); window.addEventListener('resize', () => this.update()); this.qT.addEventListener?.('change', () => this.update());
+  },
+  update() {
+    const c = document.documentElement.classList, W = innerWidth, H = innerHeight, was = this.on;
+    this.touch = this.qT.matches;
+    if (W !== this._w) { this._w = W; this._h = H; } else this._h = Math.max(this._h, H);
+    const kb = this.touch && H < this._h * .78, full = kb ? this._h : H;
+    this.on = W <= 820 || (this.touch && full <= 520);
+    c.toggle('touch', this.touch); c.toggle('mob', this.on); c.toggle('kb', this.on && kb); c.toggle('land', this.on && W > full && W >= 560);
+    if (was && !this.on) this.open('');
+    if (kb !== this._kb) { this._kb = kb; if (kb) setTimeout(() => document.activeElement?.closest?.('#panel,.modal,#notes-panel') && document.activeElement.scrollIntoView({ block: 'center' }), 120); }
+  },
+
+  /* ---------- Paneles inferiores ---------- */
+  open(s) {
+    if (s === this.sheet && s) s = '';
+    this.sheet = s; const ed = $('#view-editor'); if (!ed) return;
+    ed.dataset.sheet = s; $$('#mob-nav button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+    if (app.state.view === 'editor') { app.setLeftTab(s === 'layers' ? 'layers' : 'slides'); if (s !== 'slides') setTimeout(() => $('#thumbs .tcard.on')?.scrollIntoView({ block: 'nearest', inline: 'center' }), 50); }
+    this.guard();
+  },
+  selection() { // barra de acciones del elemento elegido
+    const ed = $('#view-editor'), els = app.selEls(), one = els.length === 1 ? els[0] : null;
+    ed.classList.toggle('has-sel', !!els.length && !app.state.editingId); ed.classList.toggle('is-editing', !!app.state.editingId);
+    $('#ms-edit')?.classList.toggle('hidden', !one || one.locked || !['text', 'image', 'icon', 'video'].includes(one.type));
+  },
+  editSel() { const el = app.selEls()[0]; if (!el) return; if (el.type === 'text') app.startTextEdit(el.id); else if (el.type === 'image') app.changeImage(); else if (el.type === 'icon') app.openIconPicker(c => app.setProp('content', c)); else if (el.type === 'video') app.changeVideo(); },
+  more(btn) {
+    const pf = app.state.prefs;
+    app.menu(btn, [
+      { label: 'Presentar desde el principio', icon: 'fa-play', action: () => app.present(true) },
+      { label: 'Buscar una acción', icon: 'fa-magnifying-glass', action: () => app.openPalette() },
+      '-',
+      { label: 'Exportar HTML autónomo', icon: 'fa-globe', action: () => app.exportHTML() },
+      { label: 'Exportar PDF (imprimir)', icon: 'fa-file-pdf', action: () => app.exportPDF() },
+      { label: 'Exportar proyecto JSON', icon: 'fa-file-code', action: () => app.downloadJSON() },
+      '-',
+      { label: 'Cuadrícula', icon: 'fa-border-all', check: pf.grid, action: () => app.toggleGrid() },
+      { label: 'Imán y guías', icon: 'fa-magnet', check: pf.snap, action: () => app.toggleSnap() },
+      { label: 'Ajustar a la pantalla', icon: 'fa-expand', action: () => app.zoomFit() },
+      { label: 'Leer en voz alta', icon: 'fa-volume-high', action: () => app.toggleTTS() },
+      { label: 'Modo oscuro', icon: 'fa-circle-half-stroke', check: pf.dark, action: () => app.toggleDark() },
+    ], { align: 'right' });
+  },
+  side(v) { $('#view-dashboard').classList.toggle('side-open', v); this.guard(); },
+
+  /* ---------- Gestos en el lienzo ---------- */
+  bindEditor() {
+    const ws = $('#workspace'), st = app.state; let tap = null, last = null, pinch = null, hold = 0;
+    ws.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch' || !e.isPrimary) return;
+      const n = e.target.closest('#stage .fx-el');
+      tap = { x: e.clientX, y: e.clientY, t: Date.now(), id: n?.dataset.id || '', was: !!n && st.sel.length === 1 && st.sel[0] === n.dataset.id, free: !e.target.closest('#overlay .handle,#stage [contenteditable="true"],#stage [data-imgfield],#stage [data-iconfield]') };
+      this.lastTouch = Date.now();
+      clearTimeout(hold); if (tap.free) hold = setTimeout(() => { // pulsación larga: menú de opciones
+        if (!tap || pinch || st._drag?.moved || st.editingId || $('.menu')) return;
+        const t = tap; tap = null; this.held = Infinity; navigator.vibrate?.(12); app.onCanvasContext({ target: e.target, clientX: t.x, clientY: t.y, preventDefault() { } });
+      }, 520);
+    }, true);
+    ws.addEventListener('pointermove', e => { if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) clearTimeout(hold); });
+    ws.addEventListener('pointerup', e => {
+      clearTimeout(hold); if (this.held) this.held = Date.now() + 400; if (e.pointerType !== 'touch' || !tap || !e.isPrimary) return;
+      const t = tap; tap = null; this.lastTouch = Date.now();
+      if (pinch || !t.free || Date.now() - t.t > 450 || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10) { last = null; return; }
+      if (t.id && t.id === st.editingId) return;
+      const twice = last && Date.now() - last.t < 380 && last.id === t.id && Math.hypot(t.x - last.x, t.y - last.y) < 30;
+      last = twice ? null : { ...t, t: Date.now() };
+      const el = t.id && app.el(t.id);
+      if (el && el.type === 'text' ? (t.was || twice) : twice) { const ev = { target: e.target, clientX: e.clientX, clientY: e.clientY }; st._drag = null; app.onDblClick(ev); }
+    });
+    ws.addEventListener('touchstart', e => {
+      if (e.touches.length !== 2) return;
+      if (st._drag) { const d = st._drag; if (d.moved) app.onPointerUp({}); else st._drag = null; }
+      const [a, b] = e.touches, R = $('#stage-wrap').getBoundingClientRect(), x = (a.clientX + b.clientX) / 2, y = (a.clientY + b.clientY) / 2;
+      pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: st.zoom, fx: (x - R.left) / R.width, fy: (y - R.top) / R.height }; tap = null;
+      $('#stage-wrap').classList.add('no-anim');
+    }, { passive: true });
+    ws.addEventListener('touchmove', e => {
+      if (!pinch || e.touches.length !== 2) return; e.preventDefault();
+      const [a, b] = e.touches, x = (a.clientX + b.clientX) / 2, y = (a.clientY + b.clientY) / 2;
+      st.zoom = clamp(pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d, .5, 4); app.applyZoom();
+      const R = $('#stage-wrap').getBoundingClientRect(); ws.scrollLeft += R.left + pinch.fx * R.width - x; ws.scrollTop += R.top + pinch.fy * R.height - y;
+    }, { passive: false });
+    const end = e => { if (pinch && e.touches.length < 2) { pinch = null; if (st.zoom < 1.06) app.zoomFit(); $('#stage-wrap').classList.remove('no-anim'); } };
+    ws.addEventListener('touchend', end); ws.addEventListener('touchcancel', end);
+    window.addEventListener('pointercancel', e => { tap = null; if (this.held) this.held = Date.now() + 400; clearTimeout(hold); app.onPointerUp(e); });
+    window.addEventListener('click', e => { if (this.held > Date.now()) { this.held = 0; e.stopPropagation(); e.preventDefault(); } }, true); // el toque que abrió el menú no pulsa sus opciones
+    window.addEventListener('popstate', () => this.back());
+  },
+
+  /* ---------- Botón Atrás de Android ---------- */
+  pending() { return !!($('.modal-back:not(.closing)') || $('.menu') || app.state.view === 'present' || this.sheet || app.state.view === 'editor' || $('#view-dashboard').classList.contains('side-open')); },
+  guard() { if (this.touch && !app.state.embed && !this.armed && this.pending()) { this.armed = true; try { history.pushState({ slideo: 1 }, ''); } catch (e) { this.armed = false; } } },
+  back() {
+    if (!this.armed) return; this.armed = false;
+    const m = $$('.modal-back:not(.closing)').pop();
+    if (m) m._close?.(null);
+    else if ($('.menu')) app.closeMenus();
+    else if (app.state.view === 'present') { const x = $('#p-layer .p-overview,#p-layer .p-help,#p-layer .p-pop'); x ? x.remove() : app.endPresentation(); }
+    else if (app.state.editingId || document.activeElement?.closest?.('#stage')) app.blurEditing();
+    else if (app.state.view === 'editor' && app.state.sel.length) app.clearSel();
+    else if (this.sheet) this.open('');
+    else if (app.state.view === 'editor') app.goDashboard();
+    else this.side(false);
+    setTimeout(() => this.guard(), 30);
+  },
+};
+mobile.init();
+</script>
+<script>
+/* =====================================================================
    APP — state, storage, history, UI primitives, dashboard
    ===================================================================== */
 const app = {
@@ -1369,7 +1639,7 @@ const app = {
     t.innerHTML = `<span class="ti"><i class="fa-solid ${ic}"></i></span><span>${esc(msg)}</span>`;
     if (opt.action) { const b = document.createElement('button'); b.textContent = opt.label || 'Deshacer'; b.onclick = () => { opt.action(); kill(); }; t.appendChild(b); }
     box.appendChild(t);
-    while (box.children.length > 4) box.firstChild.remove();
+    while (box.children.length > (mobile.on ? 2 : 4)) box.firstChild.remove();
     const kill = () => { t.classList.add('out'); setTimeout(() => t.remove(), 260); };
     setTimeout(kill, opt.ms || (opt.action ? 5000 : 2400));
   },
@@ -1392,7 +1662,7 @@ const app = {
       back.addEventListener('mousedown', e => { if (e.target === back && dismiss) close(null); });
       back.querySelector('[data-x]')?.addEventListener('click', () => close(null));
       document.addEventListener('keydown', onKey, true);
-      document.body.appendChild(back);
+      document.body.appendChild(back); mobile.guard();
       back._close = close;
       if (onOpen) onOpen(back, close);
     });
@@ -1418,13 +1688,13 @@ const app = {
       b.onclick = (e) => { e.stopPropagation(); this.closeMenus(); it.action && it.action(); };
       m.appendChild(b);
     });
-    document.body.appendChild(m);
+    document.body.appendChild(m); mobile.guard();
     let x, y;
     if (anchor && anchor.getBoundingClientRect) { const r = anchor.getBoundingClientRect(); x = align === 'right' ? r.right - m.offsetWidth : r.left; y = r.bottom + 6; if (y + m.offsetHeight > innerHeight - 10) y = r.top - m.offsetHeight - 6; }
     else { x = anchor.x; y = anchor.y; if (y + m.offsetHeight > innerHeight - 10) y = Math.max(10, innerHeight - m.offsetHeight - 10); }
     x = clamp(x, 8, innerWidth - m.offsetWidth - 8); y = Math.max(8, y);
     m.style.left = x + 'px'; m.style.top = y + 'px';
-    this._menuOutside = (e) => { if (!e.target.closest('.menu')) { this.closeMenus(); onClose && onClose(); } };
+    this._menuOutside = (e) => { if (mobile.held > Date.now()) return; if (!e.target.closest('.menu')) { this.closeMenus(); onClose && onClose(); } };
     setTimeout(() => document.addEventListener('mousedown', this._menuOutside, true), 0);
     return m;
   },
@@ -1459,7 +1729,7 @@ const app = {
   toggleDark() { this.state.prefs.dark = !this.state.prefs.dark; this.applyDark(); this.save(); },
   applyDark() { document.documentElement.classList.toggle('dark', !!this.state.prefs.dark); },
   toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => { }); else document.exitFullscreen?.(); },
-  switchView(v) { $$('.view').forEach(x => x.classList.toggle('active', x.id === 'view-' + v)); this.state.view = v; collab.presence(); collab.paintHead(); },
+  switchView(v) { $$('.view').forEach(x => x.classList.toggle('active', x.id === 'view-' + v)); this.state.view = v; mobile.guard(); collab.presence(); collab.paintHead(); },
 
   bindGlobal() {
     document.addEventListener('keydown', e => this.onKey(e));
@@ -1592,7 +1862,10 @@ const app = {
   showNews() {
     this.modal({ title: 'Novedades de Slideo', icon: 'fa-wand-magic-sparkles', width: 560, msg: 'Ahora podéis editar la misma presentación dos personas a la vez, cada una desde su navegador.',
       body: `<div class="news">
-      <h4>👥 Nuevo: editar entre dos</h4><ul>
+      <h4>📱 Nuevo: en el móvil</h4><ul>
+        <li>Interfaz para teléfonos: toca un texto para escribir, arrastra con el dedo y <b>pellizca para ampliar</b>.</li>
+        <li>Mantén pulsado un elemento para ver sus opciones. Al presentar, desliza para avanzar.</li></ul>
+      <h4>👥 Editar entre dos</h4><ul>
         <li>Pulsa <b>Compartir</b> en el editor y envía el código o el enlace. La otra persona entra sin crear cuenta.</li>
         <li>Podéis escribir a la vez, <b>incluso en el mismo texto</b>, y ver el cursor y la selección de la otra persona.</li>
         <li><b>Deshacer</b> solo deshace tus cambios. Si se corta la conexión, se recupera y se juntan los cambios de ambas.</li></ul>
@@ -1631,7 +1904,7 @@ const app = {
 /* ---------------- Starter decks ---------------- */
 const STARTERS = {
   welcome: { name: 'Bienvenida', desc: 'Tour', theme: 'slideo', build: p => {
-    const s1 = makeSlide('title_sub', p, { kicker: 'PRIMEROS PASOS', title: 'Bienvenido a Slideo', sub: 'Haz doble clic en cualquier texto para editarlo. Pulsa ▶ Presentar para verlo en acción.' }, { notes: 'Esta es tu primera diapositiva. Pulsa N durante la presentación para ver estas notas.', transition: 'zoom' });
+    const s1 = makeSlide('title_sub', p, { kicker: 'PRIMEROS PASOS', title: 'Bienvenido a Slideo', sub: 'Haz clic en cualquier texto para editarlo. Pulsa ▶ Presentar para verlo en acción.' }, { notes: 'Esta es tu primera diapositiva. Pulsa N durante la presentación para ver estas notas.', transition: 'zoom' });
     s1.elements.push(mkEl('icon', { content: 'fa-solid fa-rocket', x: 77.5, y: 53, w: 13, h: 23, color: '#dc2626', animation: 'pop', animDelay: .3, loop: 'float', name: 'Cohete' }));
     s1.elements.push(mkEl('shape-circle', { x: 72, y: 44, w: 24, h: 42.67, color: '#fee2e2', fill2: '#ffedd5', z: 5, animation: 'zoom', name: 'Círculo' }));
     const s2 = makeSlide('three_col', p, { title: 'Todo lo nuevo, en tres ideas', c1t: 'Edición pro', c1b: 'Redimensiona, gira, alinea con guías inteligentes y selecciona varios con un recuadro.', c1i: 'fa-solid fa-pen-ruler', c2t: 'Presenta como un pro', c2b: 'Láser, lápiz, foco, lupa, notas y encuestas en vivo.', c2i: 'fa-solid fa-person-chalkboard', c3t: 'Diseño en un clic', c3b: '10 temas, 15 diseños, gráficos, iconos y animaciones.', c3i: 'fa-solid fa-palette' }, { transition: 'slide' });
@@ -1747,7 +2020,7 @@ Object.assign(app, {
     let h = '';
     els.forEach(el => {
       const single = els.length === 1;
-      h += `<div class="selbox ${single ? '' : 'multi'} ${el.locked ? 'locked' : ''}" style="left:${el.x}%;top:${el.y}%;width:${el.w}%;height:${el.h}%;transform:rotate(${el.rotation || 0}deg)">`;
+      h += `<div class="selbox ${single ? '' : 'multi'} ${el.locked ? 'locked' : ''} ${mobile.touch && Math.min(el.w / 100 * ov.clientWidth, el.h / 100 * ov.clientHeight) < 48 ? 'tiny' : ''}" style="left:${el.x}%;top:${el.y}%;width:${el.w}%;height:${el.h}%;transform:rotate(${el.rotation || 0}deg)">`;
       if (el.locked) h += `<div class="lockb"><i class="fa-solid fa-lock"></i></div>`;
       if (single && !el.locked && st.editingId !== el.id) {
         h += ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map(k => `<div class="handle" data-h="${k}"></div>`).join('');
@@ -1761,7 +2034,7 @@ Object.assign(app, {
     if (st._marq) { const m = st._marq; h += `<div class="marquee" style="left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px"></div>`; }
     ov.innerHTML = h;
     if (st._drag && st._drag.mode !== 'marquee') collab.dirty();
-    collab.presence(); collab.paintPeer();
+    mobile.selection(); collab.presence(); collab.paintPeer();
   },
   bbox(els) {
     const x = Math.min(...els.map(e => e.x)), y = Math.min(...els.map(e => e.y));
@@ -1776,8 +2049,8 @@ Object.assign(app, {
   /* ---------- Zoom ---------- */
   fitStage() {
     const ws = $('#workspace'); if (!ws || !ws.clientWidth) return;
-    const aw = ws.clientWidth - 80, ah = ws.clientHeight - 80;
-    this.state.fitW = Math.max(240, Math.min(aw, ah * 16 / 9));
+    const cs = getComputedStyle(ws), aw = ws.clientWidth - 2 * parseFloat(cs.paddingLeft), ah = ws.clientHeight - 2 * parseFloat(cs.paddingTop);
+    this.state.fitW = Math.max(160, Math.min(aw, ah * 16 / 9));
     this.applyZoom();
   },
   applyZoom() { $('#stage-wrap').style.width = Math.round(this.state.fitW * this.state.zoom) + 'px'; $('#zoom-val').textContent = Math.round(this.state.zoom * 100) + '%'; },
@@ -1790,7 +2063,7 @@ Object.assign(app, {
     ws.addEventListener('pointerdown', e => this.onPointerDown(e));
     window.addEventListener('pointermove', e => this.onPointerMove(e));
     window.addEventListener('pointerup', e => this.onPointerUp(e));
-    ws.addEventListener('dblclick', e => this.onDblClick(e));
+    ws.addEventListener('dblclick', e => { if (Date.now() - (mobile.lastTouch || 0) > 700) this.onDblClick(e); });
     ws.addEventListener('contextmenu', e => this.onCanvasContext(e));
     ws.addEventListener('wheel', e => { if (ctrlKey(e)) { e.preventDefault(); this.zoomBy(e.deltaY < 0 ? .1 : -.1); } }, { passive: false });
     ws.addEventListener('mouseover', e => { const n = e.target.closest('#stage .fx-el'); ws.querySelectorAll('.fx-el.hov').forEach(x => x !== n && x.classList.remove('hov')); if (n && !this.state._drag) n.classList.add('hov'); });
@@ -1813,7 +2086,7 @@ Object.assign(app, {
     document.addEventListener('copy', e => { if (this.state.view === 'editor' && !this.isTyping(e.target) && this.state.sel.length) { e.preventDefault(); this.copySel(e); } });
     document.addEventListener('cut', e => { if (this.state.view === 'editor' && !this.isTyping(e.target) && this.state.sel.length) { e.preventDefault(); this.copySel(e); this.deleteSel(true); } });
     if (window.ResizeObserver) new ResizeObserver(() => { if (this.state.view === 'editor') this.fitStage(); }).observe(ws);
-    this.bindFmtBar();
+    this.bindFmtBar(); mobile.bindEditor();
     // file input for images
     $('#img-input').addEventListener('change', async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; const u = await compressImage(await readFileAsDataURL(f)); const cb = this._imgCb; this._imgCb = null; cb && cb(u); });
   },
@@ -1851,6 +2124,7 @@ Object.assign(app, {
     if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
     const base = e.shiftKey ? [...st.sel] : [];
     if (!e.shiftKey && st.sel.length) this.clearSel();
+    if (e.pointerType === 'touch') return; // con el dedo, arrastrar el fondo desplaza el lienzo
     st._drag = { mode: 'marquee', sx: e.clientX, sy: e.clientY, base, moved: false };
   },
   startTransform(e, h) {
@@ -2045,7 +2319,7 @@ Object.assign(app, {
     this.bindThumbDnD(); collab.paintThumb();
   },
   thumbCardHTML(s, i) {
-    return `<div class="tcard ${s.id === this.state.sid ? 'on' : ''} ${s.skip ? 'is-hidden' : ''}" draggable="true" data-sid="${s.id}" style="animation-delay:${Math.min(i, 10) * 25}ms" onclick="app.selectSlide('${s.id}')" oncontextmenu="event.preventDefault();app.slideMenu(event,'${s.id}')">
+    return `<div class="tcard ${s.id === this.state.sid ? 'on' : ''} ${s.skip ? 'is-hidden' : ''}" draggable="${!mobile.touch}" data-sid="${s.id}" style="animation-delay:${Math.min(i, 10) * 25}ms" onclick="app.selectSlide('${s.id}')" oncontextmenu="event.preventDefault();app.slideMenu(event,'${s.id}')">
       <div class="num">${i + 1}${s.skip ? '<i class="fa-solid fa-eye-slash" title="Oculta en la presentación"></i>' : ''}${s.notes ? '<i class="fa-regular fa-note-sticky" title="Tiene notas"></i>' : ''}${s.transition !== 'none' ? '' : ''}</div>
       <div class="frame">${thumbHTML(s, this.project())}<div class="tacts"><button title="Duplicar" onclick="event.stopPropagation();app.duplicateSlide('${s.id}')"><i class="fa-regular fa-copy"></i></button><button title="Más" onclick="event.stopPropagation();app.slideMenu(this,'${s.id}')"><i class="fa-solid fa-ellipsis"></i></button></div></div></div>`;
   },
@@ -2140,7 +2414,7 @@ Object.assign(app, {
     if (!s.elements.length) { box.innerHTML = `<div class="empty" style="padding:40px 10px"><div class="ill" style="width:64px;height:64px;font-size:24px;border-radius:18px"><i class="fa-solid fa-layer-group"></i></div><b style="font-size:13px">Sin capas</b><p style="font-size:12px;margin:4px 0 0">Inserta texto, imágenes o formas desde la barra superior</p></div>`; return; }
     box.innerHTML = [...s.elements].sort((a, b) => b.z - a.z).map(el => {
       const [, ic] = typeInfo(el.type);
-      return `<div class="layer ${this.state.sel.includes(el.id) ? 'on' : ''} ${el.hidden ? 'is-hidden' : ''}" draggable="true" data-id="${el.id}" onclick="app.layerClick(event,'${el.id}')" ondblclick="app.renameLayer('${el.id}')" oncontextmenu="event.preventDefault();app.layerClick(event,'${el.id}',true);app.elMenu(event)">
+      return `<div class="layer ${this.state.sel.includes(el.id) ? 'on' : ''} ${el.hidden ? 'is-hidden' : ''}" draggable="${!mobile.touch}" data-id="${el.id}" onclick="app.layerClick(event,'${el.id}')" ondblclick="app.renameLayer('${el.id}')" oncontextmenu="event.preventDefault();app.layerClick(event,'${el.id}',true);app.elMenu(event)">
         <span class="lic"><i class="fa-solid ${ic}"></i></span><span class="lname truncate">${esc(el.name)}</span>
         ${el.clickReveal ? '<i class="fa-solid fa-hand-pointer" style="font-size:10px;color:#3b82f6" title="Se revela al hacer clic"></i>' : ''}
         <button class="lbtn ${el.hidden ? 'act' : ''}" title="Visibilidad" onclick="event.stopPropagation();app.toggleHidden('${el.id}')"><i class="fa-solid ${el.hidden ? 'fa-eye-slash' : 'fa-eye'}"></i></button>
@@ -2276,7 +2550,7 @@ Object.assign(app, {
       onOpen: (b, close) => {
         const grid = b.querySelector('#icon-grid'), q = b.querySelector('#icon-q');
         const draw = () => { const s = q.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const list = ICONS.filter(([c, k]) => !s || k.includes(s)); grid.innerHTML = list.length ? list.map(([c, k]) => `<button title="${esc(k.split(' ')[0])}" data-c="${c}"><i class="${c}"></i></button>`).join('') : '<p class="muted" style="grid-column:1/-1;text-align:center">Sin resultados</p>'; };
-        draw(); q.oninput = draw; setTimeout(() => q.focus(), 60);
+        draw(); q.oninput = draw; if (!mobile.touch) setTimeout(() => q.focus(), 60);
         grid.onclick = e => { const bt = e.target.closest('button[data-c]'); if (bt) { close(bt.dataset.c); onPick(bt.dataset.c); } };
       } });
   },
@@ -2369,7 +2643,8 @@ Object.assign(app, {
     this.commit(); this.renderCanvas(); this.updateThumb();
   },
   onCanvasContext(e) {
-    e.preventDefault();
+    if (mobile.touch && e.target.closest('#stage [contenteditable="true"]')) return; // deja el menú de texto del sistema
+    e.preventDefault(); if (mobile.touch) { this.state._drag = null; if ($('.menu')) return; }
     const node = e.target.closest('#stage .fx-el');
     if (node) { const id = node.dataset.id; if (!this.state.sel.includes(id)) this.select([id]); return this.elMenu(e); }
     const R = $('#stage').getBoundingClientRect(), pos = { cx: (e.clientX - R.left) / R.width * 100, cy: (e.clientY - R.top) / R.height * 100 };
@@ -3167,8 +3442,11 @@ const collab = {
     if (['sync', 'ack', 'welcome'].includes(m.t)) { this.queue.push(m); this.drain(); }
     if (m.t === 'poke') { this.poked = true; this.round(); }
   },
+  // Los teclados de Android componen cada palabra: se espera solo a que haya una pausa
+  busy() { return this.composing && Date.now() - (this.typedAt || 0) < 700; },
   drain() { // mientras se compone una tilde o con un IME no se toca el texto
-    while (this.on && !this.composing && this.queue.length) { const m = this.queue.shift(); this[m.t === 'sync' ? 'onSync' : m.t === 'ack' ? 'onAck' : 'onWelcome'](m); }
+    if (this.busy()) { clearTimeout(this.drainT); this.drainT = setTimeout(() => this.drain(), 150); return; }
+    while (this.on && this.queue.length) { const m = this.queue.shift(); this[m.t === 'sync' ? 'onSync' : m.t === 'ack' ? 'onAck' : 'onWelcome'](m); }
   },
   onHello(m, c) {
     if (m.v !== CO_PROTO) { this.send({ t: 'version' }, c); return setTimeout(() => c.close(), 800); }
@@ -3223,7 +3501,7 @@ const collab = {
     }, 70);
   },
   round() { // invitado → anfitrión
-    if (this.role !== 'guest' || !this.live() || this.inflight || this.composing || !this.shadow || !this.project()) return;
+    if (this.role !== 'guest' || !this.live() || this.inflight || !this.shadow || !this.project()) return;
     this.capture(); const G = coFlatten(this.project()), patch = coDiff(this.shadow, G);
     if (!patch.length && !this.poked) return;
     this.poked = false; const msg = { t: 'sync', seq: ++this.seq, patch };
@@ -3325,8 +3603,18 @@ const collab = {
   setHtml(node, html) {
     if (node.innerHTML === html) return;
     const pos = (node === document.activeElement || node.contains(document.activeElement)) ? this.caret(node) : null, before = pos && coUnits(node);
-    node.innerHTML = html;
-    if (pos) { const after = coUnits(node); this.setCaret(node, pos.map(x => coShift(before, after, x, this.role === 'guest'))); }
+    const soft = this.patchText(node, html); if (!soft) node.innerHTML = html;
+    if (pos && !(soft && this.composing)) { const after = coUnits(node); this.setCaret(node, pos.map(x => coShift(before, after, x, this.role === 'guest'))); }
+  },
+  patchText(node, html) { // si solo cambian letras, se tocan solo esas: así no se corta la palabra que compone el teclado
+    const t = document.createElement('template'); t.innerHTML = html; const a = [], b = [];
+    const same = (x, y) => x.childNodes.length === y.childNodes.length && [...x.childNodes].every((n, i) => { const m = y.childNodes[i]; if (n.nodeType === 3 && m.nodeType === 3) { a.push(n); b.push(m.data); return true; } return n.nodeType === 1 && m.nodeType === 1 && n.cloneNode(false).isEqualNode(m.cloneNode(false)) && same(n, m); });
+    if (!same(node, t.content)) return false;
+    a.forEach((n, i) => {
+      const o = n.data, v = b[i]; if (o === v) return; const { ins, del } = coEdits(o.split(''), v.split(''));
+      for (let k = o.length; k >= 0; k--) { if (del[k]) n.deleteData(k, 1); if (ins[k].length) n.insertData(k, ins[k].join('')); }
+    });
+    return node.innerHTML === t.innerHTML;
   },
   setInput(inp, v) {
     if (!inp || inp.value === v) return;
@@ -3434,6 +3722,7 @@ const collab = {
       <p class="muted" style="margin:0;font-size:12.5px;line-height:1.5">${link ? 'Envía el enlace. También puede entrar' : 'La otra persona tiene que abrir Slideo en su navegador y entrar'} con el código, desde <b>Unirse con código</b> en el inicio. No cierres esta pestaña: la sesión depende de ella.</p>` : ''}
       ${nameRow}<button class="btn btn-soft btn-block" id="co-stop"><i class="fa-solid fa-right-from-bracket"></i> ${this.role === 'host' ? 'Terminar la sesión' : 'Salir de la sesión'}</button></div>`;
     if ($('#co-cc')) $('#co-cc').onclick = () => this.copy(this.code, 'Código');
+    if (navigator.share && mobile.touch && $('#co-cc')) { const s = document.createElement('button'); s.className = 'btn btn-primary btn-block'; s.innerHTML = '<i class="fa-solid fa-share-nodes"></i> Enviar invitación'; s.onclick = () => navigator.share(link ? { title: 'Slideo', text: 'Edita conmigo esta presentación en Slideo', url: link } : { title: 'Slideo', text: `Código para editar conmigo en Slideo: ${this.code}` }).catch(() => { }); $('#co-body .stack').insertBefore(s, $('#co-body .stack').children[1]); }
     if ($('#co-cl')) $('#co-cl').onclick = () => this.copy(link, 'Enlace');
     $('#co-stop').onclick = () => this.stop();
   },
@@ -3454,6 +3743,8 @@ const collab = {
   /* ---------- Arranque ---------- */
   bind() {
     $('#overlay').insertAdjacentHTML('afterend', '<div id="peer-layer"></div>');
+    document.addEventListener('input', () => { this.typedAt = Date.now(); }, true);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && this.on && this.role === 'guest' && !this.live()) { this.tries = 0; this.retry('dial'); } });
     document.addEventListener('compositionstart', () => { this.composing = true; });
     document.addEventListener('compositionend', () => { this.composing = false; setTimeout(() => { if (this.on && !this.composing) { this.drain(); this.poked = this.poked || this.role === 'guest'; this.round(); this.dirty(); } }, 0); });
     $('#workspace').addEventListener('pointermove', e => { if (!this.live()) return; const R = $('#stage').getBoundingClientRect(); this.cursor = [round((e.clientX - R.left) / R.width * 100, 1), round((e.clientY - R.top) / R.height * 100, 1)]; this.presence(); });
@@ -3492,14 +3783,14 @@ Object.assign(app, {
     $$('#p-ui [data-tool]').forEach(b => b.classList.remove('on')); $('#pb-spot').classList.remove('on'); $('#pb-zoom').classList.remove('on'); $('#pb-notes').classList.remove('on'); $('#pb-auto').classList.remove('on');
     $('#p-timer').classList.remove('alarm');
     this.switchView('present');
-    if (!this.state.embedNoFs) document.documentElement.requestFullscreen?.().catch(() => { });
+    if (!this.state.embedNoFs) { const fs = document.documentElement.requestFullscreen?.(); fs?.then(() => { if (mobile.on) return screen.orientation?.lock?.('landscape'); }).catch(() => { }); }
     this.pFit();
     this.pGo(start, { instant: true });
     clearInterval(this._pTimer);
     this._pTimer = setInterval(() => this.pTick(), 1000); this.pTick();
     cancelAnimationFrame(this._pRAF); const loop = () => { if (this.state.view !== 'present') return; this.pDraw(); this._pRAF = requestAnimationFrame(loop); }; loop();
     this.pShowUI();
-    this.pHint('Pulsa <kbd>?</kbd> para ver los atajos · <kbd>Esc</kbd> para salir', 3200);
+    this.pHint(mobile.touch ? 'Desliza para cambiar de diapositiva · ✕ para salir' : 'Pulsa <kbd>?</kbd> para ver los atajos · <kbd>Esc</kbd> para salir', 3200);
   },
   pHint(html, ms = 2200) { const L = $('#p-layer'); L.querySelector('.p-hint')?.remove(); const d = document.createElement('div'); d.className = 'p-hint'; d.innerHTML = html; L.appendChild(d); setTimeout(() => d.remove(), ms); },
   pFit() {
@@ -3587,11 +3878,13 @@ Object.assign(app, {
   bindPresentation() {
     const view = $('#view-present'), wrap = $('#p-wrap'), cv = $('#p-canvas');
     window.addEventListener('resize', () => { if (this.state.view === 'present') this.pFit(); });
-    view.addEventListener('mousemove', e => this.pMouse(e));
+    view.addEventListener('mousemove', e => { if (!mobile.touch) this.pMouse(e); });
+    ['pointerdown', 'pointermove'].forEach(t => wrap.addEventListener(t, e => { if (e.pointerType === 'touch') this.pMouse(e); }));
+    ['pointerup', 'pointercancel'].forEach(t => wrap.addEventListener(t, e => { if (e.pointerType === 'touch') $('#p-laser').style.display = 'none'; }));
     wrap.addEventListener('click', e => this.pClick(e));
-    view.addEventListener('contextmenu', e => { if (e.target.closest('.p-ui,.p-pop,.p-notes,.p-overview')) return; e.preventDefault(); this.pPrev(); });
+    view.addEventListener('contextmenu', e => { if (e.target.closest('.p-ui,.p-pop,.p-notes,.p-overview')) return; e.preventDefault(); if (!mobile.touch) this.pPrev(); });
     view.addEventListener('wheel', e => this.pWheel(e), { passive: false });
-    $('#p-ui').addEventListener('mouseenter', () => { if (this.pres) this.pres.overUI = true; });
+    $('#p-ui').addEventListener('mouseenter', () => { if (this.pres && !mobile.touch) this.pres.overUI = true; });
     $('#p-ui').addEventListener('mouseleave', () => { if (this.pres) { this.pres.overUI = false; this.pShowUI(); } });
     $('#p-cover').addEventListener('click', () => this.pCover(null));
     // drawing
@@ -3603,7 +3896,7 @@ Object.assign(app, {
     // touch swipe
     let ts = null;
     wrap.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') ts = { x: e.clientX, y: e.clientY, t: Date.now() }; });
-    wrap.addEventListener('pointerup', e => { if (!ts || e.pointerType !== 'touch') return; const dx = e.clientX - ts.x, dy = e.clientY - ts.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && Date.now() - ts.t < 600) { this._swiped = Date.now(); dx < 0 ? this.pNext() : this.pPrev(); } ts = null; });
+    wrap.addEventListener('pointerup', e => { if (!ts || e.pointerType !== 'touch') return; if (this.pres?.tool || this.pres?.spot || this.pres?.zoomed || this.pres?.ended) { ts = null; return; } const dx = e.clientX - ts.x, dy = e.clientY - ts.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && Date.now() - ts.t < 1200) { this._swiped = Date.now(); dx < 0 ? this.pNext() : this.pPrev(); } ts = null; });
     document.addEventListener('fullscreenchange', () => { if (this.state.view === 'present') setTimeout(() => this.pFit(), 50); });
   },
   pMouse(e) {
@@ -3626,6 +3919,7 @@ Object.assign(app, {
     if (this._swiped && Date.now() - this._swiped < 400) return;
     if (e.target.closest('.p-ui,.p-pop,.p-notes,.p-overview,.p-end')) return;
     if (P.cover) return this.pCover(null);
+    if (mobile.touch && (P.tool || P.spot)) return; // con el dedo, tocar mueve el láser o el foco
     const opt = e.target.closest('.poll-opt'); if (opt) return this.pVote(+opt.dataset.opt);
     const link = e.target.closest('.fx-el[data-link]'); if (link) { window.open(link.dataset.link, '_blank', 'noopener'); return; }
     if (e.target.closest('.el-video')) return;
@@ -3648,7 +3942,7 @@ Object.assign(app, {
     $$('#p-ui [data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === P.tool));
     $('#p-canvas').classList.toggle('active', P.tool === 'pen' || P.tool === 'hl');
     if (P.tool !== 'laser') $('#p-laser').style.display = 'none';
-    if (P.tool) this.pHint({ laser: '🔴 Puntero láser', pen: '✏️ Lápiz: dibuja sobre la diapositiva', hl: '🖍️ Rotulador' }[P.tool] + ' · <kbd>Esc</kbd> para soltar', 1600);
+    if (P.tool) this.pHint({ laser: '🔴 Puntero láser', pen: '✏️ Lápiz: dibuja sobre la diapositiva', hl: '🖍️ Rotulador' }[P.tool] + (mobile.touch ? '' : ' · <kbd>Esc</kbd> para soltar'), 1600);
     this.pShowUI();
   },
   pColor(c) { if (!this.pres) return; this.pres.color = c; $$('#p-colors button').forEach(b => b.classList.toggle('on', b.dataset.c === c)); if (!['pen', 'hl'].includes(this.pres.tool)) this.pTool('pen'); },
@@ -3675,7 +3969,7 @@ Object.assign(app, {
       ctx.shadowBlur = 0;
     }
   },
-  pToggleSpot() { const P = this.pres; if (!P) return; P.spot = !P.spot; $('#p-spot').classList.toggle('show', P.spot); $('#pb-spot').classList.toggle('on', P.spot); if (P.spot) { this.pDrawSpot(); this.pHint('Foco activado · usa la rueda del ratón para cambiar el tamaño', 2000); } },
+  pToggleSpot() { const P = this.pres; if (!P) return; P.spot = !P.spot; $('#p-spot').classList.toggle('show', P.spot); $('#pb-spot').classList.toggle('on', P.spot); if (P.spot) { this.pDrawSpot(); this.pHint(mobile.touch ? 'Foco activado · arrastra el dedo para moverlo' : 'Foco activado · usa la rueda del ratón para cambiar el tamaño', 2000); } },
   pToggleZoomMode() { const P = this.pres; if (!P) return; P.zoomMode = !P.zoomMode; $('#pb-zoom').classList.toggle('on', P.zoomMode); $('#p-wrap').style.cursor = P.zoomMode ? 'zoom-in' : ''; if (!P.zoomMode) this.pResetZoom(); else this.pHint('🔍 Lupa: haz clic donde quieras ampliar', 1800); },
   pZoomAt(e) {
     const P = this.pres, st = $('#p-stage');
@@ -3701,7 +3995,7 @@ Object.assign(app, {
     const L = $('#p-layer'), ex = L.querySelector('.p-pop'); if (ex) { ex.remove(); return; }
     const P = this.pres, r = anchor.getBoundingClientRect();
     const d = document.createElement('div'); d.className = 'p-pop';
-    d.style.left = Math.min(r.left, innerWidth - 240) + 'px'; d.style.bottom = (innerHeight - r.top + 10) + 'px'; d.style.position = 'fixed'; d.style.zIndex = 200;
+    d.style.left = Math.max(8, Math.min(r.left, innerWidth - 240)) + 'px'; d.style.bottom = (innerHeight - r.top + 10) + 'px'; d.style.position = 'fixed'; d.style.zIndex = 200;
     d.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px"><b style="color:#fff">Cronómetro</b>
       <label class="row gap8" style="justify-content:space-between">Alarma (min) <input type="number" min="0" step="1" value="${P.alarm || ''}" placeholder="—" oninput="app.pres.alarm=+this.value||0;app.pres.alarmFired=false;document.getElementById('p-timer').classList.remove('alarm')"></label>
       <label class="row gap8" style="justify-content:space-between">Auto-avance (s) <input type="number" min="1" step="1" value="${P.autoSec}" oninput="app.pres.autoSec=Math.max(1,+this.value||6)"></label>
@@ -3761,7 +4055,7 @@ Object.assign(app, {
     const d = document.createElement('div'); d.className = 'p-end';
     d.innerHTML = `<div style="font-size:40px">🎉</div><h2>Fin de la presentación</h2><p>Duración total <b style="color:#fff">${fmtTime(total / 1000)}</b> · ${P.slides.length} diapositivas · media ${fmtTime(total / 1000 / P.slides.length)}</p>
       <div class="bars">${P.times.map((t, i) => `<div style="height:${Math.max(4, t / max * 100)}%;animation-delay:${i * 40}ms" data-t="${fmtTime(t / 1000)}"><span>${i + 1}</span></div>`).join('')}</div>
-      <p style="font-size:12px;margin-top:12px">Tiempo por diapositiva (pasa el ratón por encima)</p>
+      <p style="font-size:12px;margin-top:12px">Tiempo por diapositiva ${mobile.touch ? '' : '(pasa el ratón por encima)'}</p>
       <div class="row gap8" style="margin-top:18px"><button class="btn" style="background:rgba(255,255,255,.1);color:#fff" onclick="event.stopPropagation();app.pRestart()"><i class="fa-solid fa-rotate-left"></i> Repetir</button><button class="btn btn-primary" onclick="event.stopPropagation();app.endPresentation()"><i class="fa-solid fa-arrow-left"></i> ${this.state.embed ? 'Terminar' : 'Volver al editor'}</button></div>`;
     $('#p-layer').appendChild(d);
     this.pShowUI();
@@ -3808,6 +4102,7 @@ Object.assign(app, {
   endPresentation() {
     const P = this.pres;
     clearInterval(this._pTimer); cancelAnimationFrame(this._pRAF); if (P) { clearTimeout(P._autoT); P.auto = null; }
+    try { screen.orientation?.unlock?.(); } catch (e) { }
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => { });
     $('#p-stage').innerHTML = ''; $('#p-layer').innerHTML = ''; $('#p-laser').style.display = 'none'; $('#p-canvas').classList.remove('active');
     $('#p-stage').style.transform = ''; $('#p-wrap').style.cursor = '';

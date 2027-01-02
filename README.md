@@ -38,6 +38,14 @@ Podéis escribir a la vez, incluso en el mismo texto. Cada persona ve el cursor 
 - Los navegadores se conectan directamente y de forma cifrada (WebRTC). El servidor público de [PeerJS](https://peerjs.com) solo se usa para encontrarse y, si la red lo exige, para reenviar los datos cifrados.
 - Algunas redes de empresa o de centros educativos bloquean este tipo de conexión.
 
+## En el móvil
+
+Funciona en el navegador de teléfonos y tabletas Android, sin instalar nada.
+
+- Toca un texto para escribir y arrastra los elementos con el dedo.
+- Pellizca para ampliar el lienzo y mantén pulsado un elemento para ver sus opciones.
+- Al presentar, desliza para cambiar de diapositiva.
+
 ## Atajos principales
 
 | Atajo | Acción |
